@@ -1,0 +1,85 @@
+.fish-kinetics-hero {
+  padding: 1.25rem 1.4rem;
+  border: 1px solid rgba(14, 116, 144, 0.24);
+  border-left: 6px solid #0e7490;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 90% 5%, rgba(14, 116, 144, 0.16), transparent 34%),
+    linear-gradient(135deg, rgba(236, 254, 255, 0.92), rgba(248, 250, 252, 0.98));
+  margin-bottom: 1rem;
+}
+
+.fish-kinetics-hero .eyebrow {
+  color: #0e7490;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.fish-kinetics-hero h2 {
+  margin: 0.25rem 0 0.35rem;
+  color: #0f172a;
+}
+
+.fish-kinetics-hero p {
+  margin: 0;
+  max-width: 920px;
+  color: #334155;
+}
+
+.fish-scenario-card {
+  padding: 1rem 1.05rem;
+  min-height: 132px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 25px rgba(15, 23, 42, 0.06);
+}
+
+.fish-scenario-card span {
+  display: block;
+  color: #0e7490;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.fish-scenario-card strong {
+  display: block;
+  margin: 0.25rem 0 0.3rem;
+  color: #0f172a;
+  font-size: 1.05rem;
+}
+
+.fish-scenario-card p {
+  margin: 0;
+  color: #475569;
+  font-size: 0.88rem;
+  line-height: 1.42;
+}
+
+.coordinate-bridge-note {
+  padding: 0.85rem 1rem;
+  border-radius: 13px;
+  background: #f0fdfa;
+  border: 1px solid #99f6e4;
+  color: #134e4a;
+  margin: 0.5rem 0 1rem;
+}
+
+.coordinate-bridge-note strong {
+  color: #115e59;
+}
+
+.evidence-chip {
+  display: inline-block;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #9a3412;
+  font-size: 0.78rem;
+  font-weight: 750;
+}

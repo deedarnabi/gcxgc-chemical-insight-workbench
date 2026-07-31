@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.log
+*.pid
+.venv/
+qa/
+qa_*.mjs
+streamlit_*
+bundle_*

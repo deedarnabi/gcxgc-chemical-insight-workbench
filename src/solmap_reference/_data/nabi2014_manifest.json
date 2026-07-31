@@ -1,0 +1,109 @@
+{
+    "model_id":  "nabi-2014-gcxgc-11-property",
+    "model_version":  "2014-reference.1",
+    "paper_doi":  "10.1021/es501674p",
+    "citation":  "Nabi, D.; Gros, J.; Dimitriou-Christidis, P.; Arey, J. S. Mapping Environmental Partitioning Properties of Nonpolar Complex Mixtures by Use of GC×GC. Environ. Sci. Technol. 2014, 48 (12), 6814–6826. https://doi.org/10.1021/es501674p",
+    "applicability_domain":  [
+                                 "The 2014 model was developed for nonpolar organic chemicals.",
+                                 "It should not be presented as validated for chemicals with substantial localized hydrogen-bond donor or acceptor interactions.",
+                                 "Predictions outside the alkane/calibration retention region are extrapolations and require additional scrutiny."
+                             ],
+    "source_release":  "GCxGC-property-estimation-v_1.2",
+    "beta_so":  1.1353380096468964,
+    "programs":  {
+                     "A":  {
+                               "alkanes":  32,
+                               "calibration_analytes":  50
+                           },
+                     "B":  {
+                               "alkanes":  32,
+                               "calibration_analytes":  50
+                           },
+                     "C":  {
+                               "alkanes":  29,
+                               "calibration_analytes":  50
+                           }
+                 },
+    "properties":  [
+                       {
+                           "key":  "log_p_l",
+                           "paper_label":  "log pL (Pa)",
+                           "unit":  "log10(Pa)"
+                       },
+                       {
+                           "key":  "delta_h_vap",
+                           "paper_label":  "delta Hvap (kJ/mol)",
+                           "unit":  "kJ/mol"
+                       },
+                       {
+                           "key":  "log_k_h_a",
+                           "paper_label":  "log Kh-a",
+                           "unit":  "log10(dimensionless)"
+                       },
+                       {
+                           "key":  "log_k_o_a",
+                           "paper_label":  "log Ko-a",
+                           "unit":  "log10(dimensionless)"
+                       },
+                       {
+                           "key":  "log_k_oc_a",
+                           "paper_label":  "log KOC-a",
+                           "unit":  "log10(L/kg)"
+                       },
+                       {
+                           "key":  "log_k_a_w",
+                           "paper_label":  "log Ka-w",
+                           "unit":  "log10(dimensionless)"
+                       },
+                       {
+                           "key":  "log_s_w_l",
+                           "paper_label":  "log SwL (mol/m3)",
+                           "unit":  "log10(mol/m3)"
+                       },
+                       {
+                           "key":  "log_k_o_w",
+                           "paper_label":  "log Ko-w",
+                           "unit":  "log10(dimensionless)"
+                       },
+                       {
+                           "key":  "log_k_oc_w",
+                           "paper_label":  "log KOC-w",
+                           "unit":  "log10(L/kg)"
+                       },
+                       {
+                           "key":  "log_k_doc_w",
+                           "paper_label":  "log KDOC-w",
+                           "unit":  "log10(L/kg)"
+                       },
+                       {
+                           "key":  "log_bcf",
+                           "paper_label":  "log BCF",
+                           "unit":  "log10(L/kg)"
+                       }
+                   ],
+    "known_discrepancies":  [
+                                "Some Table 2 calibration coefficients differ slightly from the article\u0027s publication-stage values.",
+                                "The SI2 workbook and article contain several differing Table 4 predictions.",
+                                "SI Table S4 reports p,p\u0027-DDE L=9.73 while the coherent 2015 reference-release/SI S1 input uses L=9.42."
+                            ],
+    "source_sha256":  {
+                          "model_parameters/Abraham_parms_training_set.dat":  "c0c0d5d34d0e6e684678968446a59dd1e3daa1a96f9db3efd1381352cadd6bbf",
+                          "model_parameters/Abraham_coeffs.dat":  "6e558ef446ba94389de24f7fae18201696ad6988100a456a56343e793fd243a4",
+                          "users/output/eq5_training_set_fit_statistics.dat":  "232fd74ee868cb2aa9420f36ed3723f1d5ce4c127061704c6b7e6f2af673cfb0",
+                          "users/input/retention_times_alkanes_progA.dat":  "cc294b928ffd9fcefc31f9044608059642baf4c0541f328d57078b88f9ea8ded",
+                          "users/input/retention_times_calibration_progA.dat":  "f551badef7662d09410f5333c4e0a0c68bb541e13d375b151a78a8168fa0787e",
+                          "users/input/retention_times_alkanes_progB.dat":  "037b27bb6abd700397ef59002b6f419570edb0fab27c104fac56dbe36fb08248",
+                          "users/input/retention_times_calibration_progB.dat":  "a851c156709653d58de713e88637a7ef267539923f2a87a1229c001c1b278e55",
+                          "users/input/retention_times_alkanes_progC.dat":  "02dc488b72f11f5a7853c5c95a3bbb4e13ec8a9d57a1642ab133113846633943",
+                          "users/input/retention_times_calibration_progC.dat":  "d8b9b584222fde0d8f3a6fe47fc9bd44b2b1cbeec3789c874f9a90446d0c5936"
+                      },
+    "generated_sha256":  {
+                             "property_coefficients.csv":  "42e6a1c98005aa032d444962f779f30e440eec481caa4e454478b40992b0c90d",
+                             "program_A_alkanes.csv":  "7ac81c22db9205be6298baf5bd0fa01d1e7a92e137a702f6dee0c6a582dd493a",
+                             "program_A_calibration.csv":  "0e26ba42baa34108b0abd3f7a6d07dd58b4b88d3e49479a07846c94c62b7238a",
+                             "program_B_alkanes.csv":  "6604f7328421846d11f38c5edd3aae541c8dc1faa3885646d4904a7e1102820c",
+                             "program_B_calibration.csv":  "c0bf0ac264437aebd9443ca8f0e38e0e9f4ac5eff9fc91f4dbab79e860d12ba2",
+                             "program_C_alkanes.csv":  "828515bc2b6ed31b1ef7440a8a45f06a215b0f866c55118284ad8397aee564c9",
+                             "program_C_calibration.csv":  "53641a2fbd2527dff2eb840ef3b2e83f60fb8e4f9a0694e4c5ddc4ed212291f7"
+                         }
+}

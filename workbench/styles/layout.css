@@ -1,0 +1,84 @@
+/* Prominent results and readable biological-system explanations. */
+
+div[data-testid="stTabs"] [data-baseweb="tab-list"] {
+  gap: 0.55rem;
+  padding: 0.7rem;
+  border: 1px solid #bfd0dc;
+  border-radius: 16px;
+  background: #eaf1f5;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  flex-wrap: wrap;
+}
+
+div[data-testid="stTabs"] button[role="tab"] {
+  min-height: 3.25rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #bfd0dc;
+  border-radius: 11px;
+  background: #ffffff;
+  color: #102a43;
+  font-weight: 800;
+  box-shadow: 0 4px 10px rgba(16, 42, 67, 0.06);
+  flex: 1 1 15%;
+}
+
+div[data-testid="stTabs"] button[role="tab"]:hover {
+  border-color: #0f766e;
+  background: #f2fbf9;
+}
+
+div[data-testid="stTabs"] button[role="tab"][aria-selected="true"] {
+  border-color: #0f766e;
+  background: #0f766e;
+  color: #ffffff;
+}
+
+div[data-testid="stTabs"] [data-baseweb="tab-highlight"] {
+  display: none;
+}
+
+.result-switcher {
+  margin: 1.2rem 0 0.65rem;
+  padding: 0.95rem 1.1rem;
+  border-left: 5px solid #d97706;
+  border-radius: 0 12px 12px 0;
+  background: #fff8e8;
+  color: #102a43;
+}
+
+.result-switcher strong {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-size: 1rem;
+}
+
+.evidence-card {
+  height: 100%;
+  padding: 1rem 1.1rem;
+  border: 1px solid #dce5ed;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.evidence-card h4 {
+  margin: 0 0 0.35rem;
+  color: #102a43;
+}
+
+.evidence-card p {
+  margin: 0;
+  color: #526579;
+  line-height: 1.5;
+}
+
+@media (max-width: 1000px) {
+  div[data-testid="stTabs"] button[role="tab"] {
+    flex: 1 1 30%;
+  }
+}
+
+@media (max-width: 650px) {
+  div[data-testid="stTabs"] button[role="tab"] {
+    flex: 1 1 46%;
+  }
+}

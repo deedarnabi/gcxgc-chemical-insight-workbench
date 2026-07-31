@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the software and the source publication displayed for each model."
+title: "GC×GC Chemical Insight Workbench"
+type: software
+authors:
+  - family-names: "Nabi"
+    given-names: "Deedar"
+version: 1.2.0
+date-released: 2026-07-31
+license: MIT
+repository-code: "https://github.com/deedarnabi/gcxgc-chemical-insight-workbench"
+abstract: "A research dashboard for estimating and exploring properties of neutral, mainly nonpolar chemicals from GC×GC retention information."
+keywords:
+  - GC×GC
+  - property estimation
+  - environmental chemistry
+  - partitioning
+  - bioconcentration kinetics
