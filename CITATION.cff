@@ -6,9 +6,11 @@ authors:
   - family-names: "Nabi"
     given-names: "Deedar"
 version: 1.2.0
-date-released: 2026-07-31
+doi: "10.5281/zenodo.21740508"
+date-released: 2026-08-01
 license: MIT
 repository-code: "https://github.com/deedarnabi/gcxgc-chemical-insight-workbench"
+url: "https://gcxgc-chemical-insight-workbench.streamlit.app/"
 abstract: "A research dashboard for estimating and exploring properties of neutral, mainly nonpolar chemicals from GC×GC retention information."
 keywords:
   - GC×GC

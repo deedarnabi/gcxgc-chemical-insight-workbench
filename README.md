@@ -3,6 +3,10 @@
 **Version 1.2.0**
 Created and maintained by **Deedar Nabi**.
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21740507.svg)](https://doi.org/10.5281/zenodo.21740507)
+
+[Open the live GC×GC Chemical Insight Workbench](https://gcxgc-chemical-insight-workbench.streamlit.app/)
+
 The GC×GC Chemical Insight Workbench is an open-source research application for estimating and exploring physicochemical, environmental, biological, and screening-level effect properties of neutral, mainly nonpolar chemicals from comprehensive two-dimensional gas-chromatography retention information.
 
 ## What the workbench provides
@@ -99,6 +103,10 @@ The **Methods & references** page in the workbench identifies the specific sourc
 
 ## Citation and licence
 
-Use `CITATION.cff` for the recommended software citation and cite the numbered primary source for each model used. The workbench is distributed under the MIT License. `LICENSE_OVERVIEW.md` explains the current copyright, preserved historical notice, and scientific-citation requirements.
+To cite the continuing software project, use the [all-versions DOI](https://doi.org/10.5281/zenodo.21740507). To identify the exact archived release used in a study, cite Version 1.2.0:
+
+> Nabi, D. (2026). *GC×GC Chemical Insight Workbench* (Version 1.2.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.21740508
+
+`CITATION.cff` provides the machine-readable citation. Please also cite the numbered primary source for each model used. The workbench is distributed under the MIT License. `LICENSE_OVERVIEW.md` explains the current copyright, preserved historical notice, and scientific-citation requirements.
 
 Repository: https://github.com/deedarnabi/gcxgc-chemical-insight-workbench
