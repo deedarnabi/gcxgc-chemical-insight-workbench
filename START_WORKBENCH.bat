@@ -35,7 +35,7 @@ if not exist "%WORKBENCH_PYTHON%" (
 )
 
 echo.
-echo Starting GCxGC Chemical Insight Workbench - Public Release 1.2.0...
+echo Starting GCxGC Chemical Insight Workbench - version 1.3.0...
 echo Keep this window open while using the workbench.
 echo Close this window to stop the local server.
 echo.

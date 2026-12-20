@@ -46,8 +46,8 @@ CATEGORIES = (
         "Biological",
         "Where might it distribute in biological systems?",
         (
-            "Biotic phases, blood, skin, proteins, lipids and the three "
-            "air-to-tissue research extensions."
+            "Plant cuticles, biotic phases, blood, skin, proteins, lipids "
+            "and the three air-to-tissue research extensions."
         ),
         "purple",
     ),
@@ -78,6 +78,7 @@ _EFFECT_TERMS = (
     "convulsant",
 )
 _BIOLOGICAL_TERMS = (
+    "cuticle",
     "biotic",
     "biological",
     "bioaccumulation",

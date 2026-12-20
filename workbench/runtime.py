@@ -128,6 +128,24 @@ from workbench.pages.fish_kinetics import (  # noqa: E402
 from workbench.models.fish_kinetics import (  # noqa: E402
     fish_metadata,
 )
+from workbench.models.plant_cuticle import (  # noqa: E402
+    CUTICLE_COLUMNS,
+    CUTICLE_DEFINITIONS,
+    CUTICLE_KEYS,
+    SCOPE as CUTICLE_SCOPE,
+    STUDY_LABEL,
+    append_cuticle_results,
+    cuticle_metadata,
+)
+from workbench.plots.plant_cuticle import cuticle_contour_figure  # noqa: E402
+
+DIRECT_DEFINITIONS = (
+    *COMBINED_PROPERTY_DEFINITIONS_THROUGH_SIT_2022,
+    *AIR_TISSUE_DEFINITIONS,
+    *CUTICLE_DEFINITIONS,
+)
+PROPERTY_COUNT = len(DIRECT_DEFINITIONS)
+WORKBENCH_VERSION = "1.3.0"
 
 
 from workbench.property_catalog import (  # noqa: E402
@@ -270,9 +288,16 @@ def _run_submitted_analysis(
     calibration_upload,
     intensity_upload,
     method_metadata: dict[str, object] | None = None,
+    cuticle_study: bool = False,
 ) -> None:
     errors: list[str] = []
     warnings: list[str] = []
+
+    if cuticle_study and not (
+        mode == "Published demonstration" and program == "A" and use_example
+    ):
+        st.error("Choose the built-in Program A example to reproduce the cuticle study.")
+        return
 
     if use_example:
         analyte_report = prepare_analytes(_reference_demo(program))
@@ -392,6 +417,8 @@ def _run_submitted_analysis(
 
     st.session_state[SESSION_KEY] = {
         "mode": mode,
+        "use_example": use_example,
+        "cuticle_study": cuticle_study,
         "program": program if mode == "Published demonstration" else None,
         "calibration_label": calibration_label,
         "estimator": estimator,
@@ -405,6 +432,9 @@ def _run_submitted_analysis(
         "calibration_diagnostics": calibration_diagnostics,
         "grid": None,
     }
+    for key in ("scientific_category", "property_search", "property_selector",
+                "property_comparison", "primary_task", "biological_module"):
+        st.session_state.pop(key, None)
     st.success(
         "Calculation complete. Opening the scientific results workspace."
     )
@@ -421,8 +451,12 @@ def _core_result_downloads(
     export.insert(1, "model_id", prediction.model_id)
     export.insert(2, "model_version", prediction.model_version)
     export.insert(3, "calibration_mode", analysis["calibration_label"])
+    export.insert(4, "workbench_version", WORKBENCH_VERSION)
     metadata = {
+        "workbench_version": WORKBENCH_VERSION,
+        "direct_property_count": PROPERTY_COUNT,
         "core_model": model_metadata_through_sit_2022(),
+        "plant_cuticle": cuticle_metadata(analysis),
         "biological_layer": biological_metadata(),
         "air_tissue_research_layer": air_tissue_metadata(),
         "fish_kinetics_layer": fish_metadata(),
@@ -441,7 +475,7 @@ def _core_result_downloads(
         st.download_button(
             "Download wide results",
             data=dataframe_csv(export),
-            file_name="gcxgc_51_property_estimates_wide.csv",
+            file_name=f"gcxgc_{PROPERTY_COUNT}_property_estimates_wide.csv",
             mime="text/csv",
             icon=":material/download:",
             width="stretch",
@@ -450,7 +484,7 @@ def _core_result_downloads(
         st.download_button(
             "Download readable results",
             data=dataframe_csv(long_results),
-            file_name="gcxgc_51_property_estimates_long.csv",
+            file_name=f"gcxgc_{PROPERTY_COUNT}_property_estimates_long.csv",
             mime="text/csv",
             icon=":material/download:",
             width="stretch",
@@ -472,24 +506,26 @@ def _filtered_long_results(long_results: pd.DataFrame) -> pd.DataFrame:
         publication = st.radio(
             "Publication set",
             options=[
-                "All 51",
+                f"All {PROPERTY_COUNT}",
+                "Plant cuticle (2)",
                 "Nabi 2014 (11)",
                 "Nabi 2017 (26)",
                 "Naseem 2021 skin (1)",
                 "Aakash 2023 air–blood (1)",
                 "Aakash & Nabi 2022/2023 sensory (9)",
-                "Khawar & Nabi 2022 research (3)",
+                "Khawar thesis (3)",
             ],
             horizontal=True,
             key="publication_filter",
         )
     publication_map = {
+        "Plant cuticle (2)": "[9] Aakash et al., manuscript",
         "Nabi 2014 (11)": "Nabi 2014",
         "Nabi 2017 (26)": "Nabi 2017",
         "Naseem 2021 skin (1)": "Naseem 2021",
         "Aakash 2023 air–blood (1)": "Aakash 2023",
         "Aakash & Nabi 2022/2023 sensory (9)": "Aakash & Nabi 2022/2023",
-        "Khawar & Nabi 2022 research (3)": "Khawar & Nabi 2022",
+        "Khawar thesis (3)": "Khawar Ph.D. thesis (2026)",
     }
     filtered = long_results
     if publication in publication_map:
@@ -1206,6 +1242,13 @@ def fish_kinetics_page() -> None:
 
 
 def _quality_workspace(analysis, estimator, analytes, calibration, grid) -> None:
+    if analysis.get("cuticle_study"):
+        st.info(
+            "Only the two cuticle properties use the study fit. The diagnostics below "
+            "describe the original Program A calibration for the remaining properties."
+        )
+        with st.expander("Cuticle study calibration and model details"):
+            st.json(cuticle_metadata(analysis), expanded=2)
     quality_view = st.pills(
         "Quality workspace",
         options=[

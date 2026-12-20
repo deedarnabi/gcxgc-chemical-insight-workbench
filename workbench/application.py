@@ -24,7 +24,7 @@ from workbench.references import (  # noqa: E402
 )
 
 
-PUBLIC_RELEASE = "1.2.0"
+PUBLIC_RELEASE = WORKBENCH_VERSION
 SESSION_KEY = "completed_analysis"
 for _public_style_name in ("public.css", "theme.css"):
     _public_css = STYLE_ROOT / _public_style_name
@@ -91,10 +91,7 @@ def _reference_demo(program: str) -> pd.DataFrame:
     )
 
 def _all_property_definitions_public():
-    return (
-        list(COMBINED_PROPERTY_DEFINITIONS_THROUGH_SIT_2022)
-        + list(AIR_TISSUE_DEFINITIONS)
-    )
+    return list(DIRECT_DEFINITIONS)
 
 
 def _source_for_definition(definition) -> dict[str, str]:
@@ -134,15 +131,15 @@ def home_page() -> None:
         f"""
         <section class="public-hero">
           <div class="public-hero-copy">
-            <div class="eyebrow">Public research software · Release {PUBLIC_RELEASE}</div>
+            <div class="eyebrow">Version {PUBLIC_RELEASE}</div>
             <h1>GC×GC Chemical Insight Workbench</h1>
             <p class="public-hero-lead">A source-traced platform for translating
             comprehensive two-dimensional gas-chromatography retention data
             into screening estimates of chemical properties and biological
             behaviour.</p>
             <div class="public-hero-facts">
-              <div><strong>51</strong><span>property models</span></div>
-              <div><strong>8</strong><span>primary sources</span></div>
+              <div><strong>{PROPERTY_COUNT}</strong><span>property models</span></div>
+              <div><strong>{len(REFERENCES)}</strong><span>primary sources</span></div>
               <div><strong>3</strong><span>published reference programs</span></div>
             </div>
           </div>
@@ -175,6 +172,11 @@ def home_page() -> None:
             width="stretch",
         )
 
+    st.info(
+        "**Plant cuticle partitioning** · In New analysis, choose **Cuticle study · "
+        "Program A** to reproduce log Kcw and log Kca for 50 nonpolar analytes. "
+        "For other data, use a matching reference or calibrate your instrument."
+    )
     st.markdown("## What the workbench does")
     st.markdown(
         """
@@ -195,7 +197,7 @@ def home_page() -> None:
 
     st.markdown("## Explore by scientific domain")
     st.caption(
-        "Each of the 51 direct properties appears once. Fish kinetics remains "
+        f"Each of the {PROPERTY_COUNT} direct properties appears once. Fish kinetics remains "
         "a separate scenario because fish mass is an additional model input."
     )
     _category_cards_public(grouped)
@@ -229,13 +231,21 @@ def analysis_page() -> None:
         "Instrument calibration route",
         options=[
             "Published reference program",
+            STUDY_LABEL,
             "Advanced: calibrate my instrument",
         ],
         horizontal=True,
         key="instrument_calibration_mode",
     )
-    is_reference = mode_choice == "Published reference program"
-    if is_reference:
+    cuticle_study = mode_choice == STUDY_LABEL
+    is_reference = cuticle_study or mode_choice == "Published reference program"
+    if cuticle_study:
+        st.info(
+            "Reproduce the two cuticle models [9] for the 50 nonpolar Program A "
+            "analytes [1]. Only log Kcw and log Kca use the study calibration. "
+            "All other properties retain the original Program A calibration."
+        )
+    elif is_reference:
         st.info(
             "Programs A, B, and C reproduce the published calibrations in [1]. "
             "Choose the program matching the reference method."
@@ -261,7 +271,11 @@ def analysis_page() -> None:
     phase_confirmed = True
 
     with st.form("gcxgc_analysis_form"):
-        if is_reference:
+        if cuticle_study:
+            st.markdown("### Cuticle study · 50 nonpolar analytes")
+            st.caption("First dimension in minutes and second dimension in seconds. "
+                       "The n-alkane ladder spans C9–C40.")
+        elif is_reference:
             st.markdown("### 1 · Choose a published reference program")
             program = st.selectbox(
                 "Reference program",
@@ -331,8 +345,11 @@ def analysis_page() -> None:
             }
 
         step_number = 2 if is_reference else 3
-        st.markdown(f"### {step_number} · Supply analyte retention times")
-        if is_reference:
+        if not cuticle_study:
+            st.markdown(f"### {step_number} · Supply analyte retention times")
+        if cuticle_study:
+            use_example = True
+        elif is_reference:
             source = st.radio(
                 "Analyte source",
                 options=[
@@ -344,21 +361,28 @@ def analysis_page() -> None:
             use_example = source == "Use named paper analytes"
         else:
             use_example = False
-        analyte_upload = st.file_uploader(
-            "Analyte table (name, t1, t2)",
-            type=["csv", "xlsx"],
-            disabled=use_example,
-            key="analyte_upload",
-        )
-        if use_example:
+        analyte_upload = None
+        if not cuticle_study:
+            analyte_upload = st.file_uploader(
+                "Analyte table (name, t1, t2)",
+                type=["csv", "xlsx"],
+                key="analyte_upload",
+            )
+            st.caption(
+                "For cuticle screening, use resolved neutral nonpolar peaks. An optional "
+                "peak_status column accepts resolved, unresolved, coeluting, polar, "
+                "ionized or unknown. Excluded peaks and coincident times are flagged. "
+                "Reference analyses use the upload only when Upload my analyte table is selected."
+            )
+        if use_example and not cuticle_study:
             st.caption(
                 "The built-in dataset uses actual compound names and retention "
                 "times reported for the selected program in [1]."
             )
 
-        intensity_step = 3 if is_reference else 4
+        intensity_step = "" if cuticle_study else ("3 · " if is_reference else "4 · ")
         st.markdown(
-            f"### {intensity_step} · Optionally add detector intensity"
+            f"### {intensity_step}Optionally add detector intensity"
         )
         intensity_upload = st.file_uploader(
             "Full chromatogram table (t1, t2, intensity)",
@@ -370,9 +394,9 @@ def analysis_page() -> None:
             "peak map of the supplied analytes."
         )
         button_label = (
-            "Calculate 51 properties"
+            f"Calculate {PROPERTY_COUNT} properties"
             if is_reference
-            else "Fit alpha parameters and calculate 51 properties"
+            else f"Fit alpha parameters and calculate {PROPERTY_COUNT} properties"
         )
         submitted = st.form_submit_button(
             button_label,
@@ -381,7 +405,16 @@ def analysis_page() -> None:
             width="stretch",
         )
 
-    if is_reference:
+    if cuticle_study:
+        with st.expander("Study calibration and scope"):
+            st.write(CUTICLE_SCOPE)
+            st.caption(
+                "The study example has its own instrument fit. For new samples, "
+                "calibrate a compatible phase combination with reference solutes "
+                "and bracketing n-alkanes. The computational phase screen supplies "
+                "candidates for further study."
+            )
+    elif is_reference:
         with st.expander("Download input templates"):
             analyte_col, intensity_col = st.columns(2)
             with analyte_col:
@@ -460,6 +493,7 @@ def analysis_page() -> None:
                 calibration_upload=calibration_upload,
                 intensity_upload=intensity_upload,
                 method_metadata=method_metadata,
+                cuticle_study=cuticle_study,
             )
 
     analysis = st.session_state.get(SESSION_KEY)
@@ -488,7 +522,8 @@ def analysis_page() -> None:
                         "n_calibration_chemicals"
                     ],
                 )
-        st.success("The analysis is ready for scientific exploration.")
+        completed_label = STUDY_LABEL if analysis.get("cuticle_study") else analysis["calibration_label"]
+        st.success(f"Last completed analysis · {completed_label}")
         st.page_link(
             RESULTS_PAGE,
             label="Open the property explorer",
@@ -511,13 +546,16 @@ def _property_explorer_public(
     category_key = st.pills(
         "Scientific question",
         options=[category.key for category in CATEGORIES],
-        default=CATEGORIES[0].key,
+        default="biological" if analysis.get("cuticle_study") else CATEGORIES[0].key,
         format_func=lambda key: (
             f"{CATEGORY_BY_KEY[key].short_label} · {len(grouped[key])}"
         ),
         key="scientific_category",
         width="stretch",
     )
+    if not category_key:
+        st.info("Select a category to explore its properties.")
+        return
     category = CATEGORY_BY_KEY[category_key]
     st.markdown(
         (
@@ -533,7 +571,7 @@ def _property_explorer_public(
     with search_col:
         search = st.text_input(
             "Search this category",
-            placeholder="water, blood, diffusion, odor...",
+            placeholder="cuticle, water, blood, diffusion…",
             key="property_search",
         )
     available = search_definitions(grouped[category_key], search)
@@ -545,8 +583,8 @@ def _property_explorer_public(
             (
                 index
                 for index, definition in enumerate(available)
-                if category_key == "effects"
-                and definition.key == "log_inverse_vol_mouse"
+                if (category_key == "effects" and definition.key == "log_inverse_vol_mouse")
+                or (analysis.get("cuticle_study") and definition.key == CUTICLE_KEYS[0])
             ),
             0,
         )
@@ -562,6 +600,9 @@ def _property_explorer_public(
 
     source = _source_for_definition(selected)
     registry = _registry_row(selected.key)
+    is_cuticle = selected.key in CUTICLE_KEYS
+    if is_cuticle:
+        _cuticle_calibration_note(analysis, wide_results)
     st.markdown(
         (
             '<div class="public-property-heading">'
@@ -596,7 +637,7 @@ def _property_explorer_public(
                 '<div class="public-contour-meta">'
                 f"<div><span>Implemented equation</span><strong>{registry['equation']}</strong></div>"
                 f"<div><span>Coordinate use</span><strong>{registry['model_dimensionality']}</strong></div>"
-                f"<div><span>Paper-example range</span><strong>"
+                f"<div><span>{'Study example range' if is_cuticle else 'Paper-example range'}</span><strong>"
                 f"{registry['audit_output_min']:.3f} to "
                 f"{registry['audit_output_max']:.3f}</strong></div>"
                 "</div>"
@@ -609,7 +650,14 @@ def _property_explorer_public(
                 "contours are therefore expected to have the same orientation "
                 "as other u1-only properties, while the values and units differ."
             )
-        if selected.key in AIR_TISSUE_KEYS:
+        if is_cuticle:
+            st.plotly_chart(
+                cuticle_contour_figure(grid, analysis, wide_results, selected),
+                width="stretch",
+                config=PLOT_CONFIG,
+            )
+            st.caption("Contours use full-precision coefficients. Blank margins lie outside the n-alkane ladder.")
+        elif selected.key in AIR_TISSUE_KEYS:
             st.plotly_chart(
                 air_tissue_contour_figure(grid, estimator, analytes, selected),
                 width="stretch",
@@ -675,6 +723,8 @@ def _property_explorer_public(
                 if column in wide_results.columns
             ]
             values = wide_results[columns].copy()
+            if is_cuticle:
+                values = wide_results[columns + CUTICLE_COLUMNS].copy()
             if selected.key in values.columns:
                 values = values.rename(
                     columns={selected.key: selected.paper_label}
@@ -693,7 +743,7 @@ def _property_explorer_public(
         comparison = st.multiselect(
             "Choose up to four properties from this category",
             options=grouped[category_key],
-            default=grouped[category_key][: min(3, len(grouped[category_key]))],
+            default=list(CUTICLE_DEFINITIONS) if is_cuticle else grouped[category_key][:3],
             max_selections=4,
             format_func=lambda definition: definition.paper_label,
             key="property_comparison",
@@ -722,6 +772,9 @@ def _property_explorer_public(
         metrics[0].metric("Model target n", int(registry["training_n"]))
         metrics[1].metric("R²", f"{registry['r_squared']:.3f}")
         metrics[2].metric("RMSE", f"{registry['rmse']:.3f}")
+        if is_cuticle:
+            st.info(selected.target_note)
+            st.caption("The equation is displayed to six decimals. Downloads include the full coefficients.")
         geometry_label = registry["contour_geometry_group"] or "unique"
         model_rows = pd.DataFrame(
             [
@@ -815,12 +868,32 @@ def _chromatogram_workspace_public(analysis, analytes) -> None:
             height=min(620, 38 * (len(coordinates) + 1)),
         )
 
-def _biological_workspace_public(analysis, grid) -> None:
+def _cuticle_calibration_note(analysis, wide):
+    label = wide["cuticle_calibration"].iloc[0]
+    if analysis.get("cuticle_study"):
+        st.info(
+            f"**{label}** · The peaks and contours use the study calibration. "
+            "Exports identify its coordinates as cuticle_u1 and cuticle_u2."
+        )
+    else:
+        st.info(
+            f"**Cuticle calibration** · {label}. To reproduce the manuscript, "
+            "choose Cuticle study · Program A in New analysis."
+        )
+    n = int(wide[CUTICLE_KEYS[0]].isna().sum())
+    if n:
+        st.warning(f"Cuticle estimates withheld for {n} peak(s). See cuticle_status in the table.")
+    if not analysis.get("use_example"):
+        st.caption("Check peak resolution and chemical domain independently. Retention alone cannot establish either.")
+
+
+def _biological_workspace_public(analysis, grid, wide_results) -> None:
     st.markdown("## Biological systems and effects")
     module = st.pills(
         "Biological module",
         options=[
             "System distribution",
+            "Plant cuticle",
             "Skin permeability",
             "Air–blood",
             "Air–tissue",
@@ -834,11 +907,37 @@ def _biological_workspace_public(analysis, grid) -> None:
         st.info(
             "This composite view is limited to liver–water, blood–water, and "
             "liver–blood because those tissue compositions are explicitly "
-            "implemented from the Supporting Information of [2]. The 26 "
-            "underlying biological properties remain available under Guided "
-            "properties."
+            "implemented from the Supporting Information of [2]. Explore individual "
+            "biological properties under Guided properties."
         )
         _biological_system_view(analysis, grid)
+    elif module == "Plant cuticle":
+        st.markdown("### Plant cuticle partitioning")
+        _cuticle_calibration_note(analysis, wide_results)
+        st.write(CUTICLE_SCOPE)
+        st.caption("The numerator is the cuticle concentration in both ratios. "
+                   "The denominator is the concentration in water (Kcw) or air (Kca).")
+        rows = wide_results[["name", "retention_time_1", "retention_time_2", *CUTICLE_KEYS, *CUTICLE_COLUMNS]]
+        paper_example = analysis.get("cuticle_study")
+        fields = {
+            "name": st.column_config.TextColumn("Peak", width="medium"),
+            "retention_time_1": st.column_config.NumberColumn("t₁ (min)" if paper_example else "t₁", format="%.4f"),
+            "retention_time_2": st.column_config.NumberColumn("t₂ (s)" if paper_example else "t₂", format="%.4f"),
+            CUTICLE_KEYS[0]: st.column_config.NumberColumn("log Kcw", format="%.4f"),
+            CUTICLE_KEYS[1]: st.column_config.NumberColumn("log Kca", format="%.4f"),
+            "cuticle_u1": st.column_config.NumberColumn("u₁", format="%.4f"),
+            "cuticle_u2": st.column_config.NumberColumn("u₂", format="%.4f"),
+            "cuticle_status": "Peak status",
+            "cuticle_calibration": "Calibration",
+        }
+        st.dataframe(
+            rows, hide_index=True, width="stretch", column_config=fields,
+            column_order=["name", *CUTICLE_KEYS, "cuticle_status", "retention_time_1",
+                          "retention_time_2", "cuticle_u1", "cuticle_u2", "cuticle_calibration"],
+        )
+        st.download_button("Download both cuticle properties", data=dataframe_csv(rows),
+                           file_name="gcxgc_plant_cuticle.csv", mime="text/csv", on_click="ignore")
+        st.caption("Choose Biological in Guided properties to inspect either contour map and the model evidence [9].")
     elif module == "Skin permeability":
         _skin_permeability_view(analysis, grid)
     elif module == "Air–blood":
@@ -905,7 +1004,7 @@ def results_page() -> None:
             "Choose a scientific category and property, then inspect its map, "
             "named paper examples, calculated values and evidence."
         ),
-        "51 source-traced models",
+        f"{PROPERTY_COUNT} source-traced models",
     )
     if analysis is None:
         st.info(
@@ -932,11 +1031,15 @@ def results_page() -> None:
         prediction.names,
         prediction.orthogonal_coordinates,
     )
+    wide_results, long_results = append_cuticle_results(wide_results, long_results, analysis)
+    analysis_label = analysis["calibration_label"]
+    if analysis.get("cuticle_study"):
+        analysis_label = f"{STUDY_LABEL} · Other properties use standard Program A"
     st.markdown(
         (
             '<div class="public-analysis-status">'
-            f"<strong>{analysis['calibration_label']}</strong>"
-            f"<span>{len(analytes)} analyte(s) · 51 properties</span></div>"
+            f"<strong>{analysis_label}</strong>"
+            f"<span>{len(analytes)} {'analyte' if len(analytes) == 1 else 'analytes'} · {PROPERTY_COUNT} properties</span></div>"
         ),
         unsafe_allow_html=True,
     )
@@ -979,7 +1082,7 @@ def results_page() -> None:
     elif task == "Chromatogram":
         _chromatogram_workspace_public(analysis, analytes)
     elif task == "Biological systems":
-        _biological_workspace_public(analysis, grid)
+        _biological_workspace_public(analysis, grid, wide_results)
     else:
         _table_quality_workspace_public(
             analysis,
@@ -1121,6 +1224,11 @@ def sources_page() -> None:
                 "Dashboard coverage": "Properties 49–51",
                 "Model role": "Air–skin, air–fat, and air–lung research models",
             },
+            {
+                "Reference": "[9]",
+                "Dashboard coverage": "Properties 52–53",
+                "Model role": "Plant cuticle–water and cuticle–air partitioning",
+            },
         ]
     )
     st.dataframe(cross_reference, hide_index=True, width="stretch")
@@ -1191,6 +1299,11 @@ def method_page() -> None:
                 "Primary references": "[8]",
             },
             {
+                "Model group": "Plant cuticle",
+                "Target basis": "79 targets per equation. Water uses 19 literature values and 60 Abraham estimates. Air uses 16 and 63.",
+                "Primary references": "[9]",
+            },
+            {
                 "Model group": "Fish kinetics",
                 "Target basis": "Experimental depuration observations; internal validation only",
                 "Primary references": "[7]",
@@ -1227,7 +1340,7 @@ def evidence_hub_page() -> None:
             "Review model performance, primary references, target basis, "
             "applicability limits, and public-use guidance."
         ),
-        "Eight primary sources",
+        f"{len(REFERENCES)} primary sources",
     )
     view = st.pills(
         "Documentation view",
@@ -1274,7 +1387,7 @@ st.sidebar.markdown(
     f"""
     <div class="public-sidebar-brand">
       <strong>GC×GC Chemical Insight Workbench</strong>
-      <span>Public release {PUBLIC_RELEASE}</span>
+      <span>Version {PUBLIC_RELEASE}</span>
     </div>
     """,
     unsafe_allow_html=True,

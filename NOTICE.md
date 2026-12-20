@@ -1,12 +1,13 @@
 # Notice
 
-Public Release 1.2.0 is a self-contained Python and Streamlit implementation of the scientific models cited in the application. It does not contain the source papers, complete supporting-information files, raw detector archives, or private validation snapshots.
+Version 1.3.0 extends version 1.2.0. The source papers, complete supporting-information files, raw detector archives and private validation snapshots remain separate.
 
 ## Scientific source boundary
 
-The public interface uses eight numbered primary references, defined centrally in `workbench/references.py` and cross-referenced under **Methods & references**.
+The interface uses nine numbered primary references, defined centrally in `workbench/references.py` and cross-referenced under **Methods & references**.
 
 - Properties 1–48 cite their corresponding journal articles.
+- Properties 52 and 53 use unpublished plant cuticle equations [9]. Update the manuscript citation and software release metadata when each is public.
 - Fish kinetics cites Deedar Nabi's 2014 Ph.D. thesis, Chapter 4 and Appendix III.
 - Air–skin, air–fat, and air–lung cite Muhammad Irfan Khawar's 2026 Ph.D. thesis, Section 4.4.1 and Dataset VI.
 - The air–tissue coefficients are independent full-precision refits to rounded thesis targets and are not presented as verbatim reported coefficients.

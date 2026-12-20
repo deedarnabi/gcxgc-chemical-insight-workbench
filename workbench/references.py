@@ -161,6 +161,19 @@ REFERENCES = (
             "identifier after the thesis is formally deposited."
         ),
     ),
+    Reference(
+        9,
+        "cuticle_study",
+        "Aakash et al., manuscript",
+        (
+            "Aakash, A., Sharafat, Y. and Nabi, D. From molecules to mixtures: "
+            "estimating plant cuticle–water and cuticle–air partitioning. "
+            "Manuscript in preparation."
+        ),
+        "Unpublished manuscript",
+        "Direct GC×GC models for log Kcw and log Kca and study-specific Program A calibration.",
+        status_note="Unpublished study. The coefficients were checked against the study's calculation files.",
+    ),
 )
 
 REFERENCE_BY_KEY = {reference.key: reference for reference in REFERENCES}
@@ -169,6 +182,8 @@ REFERENCE_BY_KEY = {reference.key: reference for reference in REFERENCES}
 def reference_for_property(property_key: str, publication_year: int | None) -> Reference:
     """Return the primary workbench reference for one direct property model."""
 
+    if property_key in {"log_Kcw_GCxGC", "log_Kca_GCxGC"}:
+        return REFERENCE_BY_KEY["cuticle_study"]
     if property_key in {
         "log_k_sc_air_research",
         "log_k_fat_air_research",

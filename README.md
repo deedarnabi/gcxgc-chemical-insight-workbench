@@ -1,24 +1,38 @@
 # GC×GC Chemical Insight Workbench
 
-**Version 1.2.0**
+**Version 1.3.0**
 Created and maintained by **Deedar Nabi**.
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21740507.svg)](https://doi.org/10.5281/zenodo.21740507)
+[Open the GC×GC Chemical Insight Workbench](https://gcxgc-chemical-insight-workbench.streamlit.app/)
 
-[Open the live GC×GC Chemical Insight Workbench](https://gcxgc-chemical-insight-workbench.streamlit.app/)
+Version 1.3.0 adds two plant cuticle models to the 51 properties in [archived version 1.2.0](https://doi.org/10.5281/zenodo.21740508). The new models are research previews from a manuscript in preparation.
 
 The GC×GC Chemical Insight Workbench is an open-source research application for estimating and exploring physicochemical, environmental, biological, and screening-level effect properties of neutral, mainly nonpolar chemicals from comprehensive two-dimensional gas-chromatography retention information.
 
 ## What the workbench provides
 
-- 51 direct property models organized into four scientific domains;
+- 53 direct property models organized into four scientific domains;
 - published reference Programs A, B, and C;
 - an advanced instrument-transfer workflow that fits α₁, α₂, and α₃ from user calibration data;
 - actual named analytes and retention times reported in the source study;
 - GC×GC peak maps and optional detector-intensity chromatograms;
 - property contours, analyte tables, scientific comparisons, and downloadable results;
 - biological-system visualizations and a separate fish-kinetics scenario; and
-- a consistent eight-reference bibliography with model-level cross-referencing.
+- nine scientific sources, including the unpublished cuticle manuscript.
+
+## Plant cuticle example
+
+1. In **New analysis**, choose **Cuticle study · Program A** and **Calculate 53 properties**. This option uses the 50 named nonpolar analytes already included with the software.
+2. Open **Property explorer**. Under **Guided properties → Biological**, choose **log Kcw** (cuticle/water) or **log Kca** (cuticle/air). Hover over a peak for its model estimate. A contour describes retention space, so it cannot establish peak purity or chemical identity.
+3. Use **Biological systems → Plant cuticle** to compare and download both endpoints. **Tables & quality → Downloads** provides the full tables and calibration metadata. For naphthalene, the study example gives 3.3991 for log Kcw and 4.9432 for log Kca. The example verifies calculations. It includes calibration compounds.
+
+Only the two cuticle properties use the study fit in this example. All 51 previous properties use their standard Program A coordinates. Exports label the cuticle coordinates `cuticle_u1` and `cuticle_u2`, the calibration `cuticle_calibration`, and the two predictions `log_Kcw_GCxGC` and `log_Kca_GCxGC`. The two property equations are fitted separately. All logarithms are base 10.
+
+For other analyses, the cuticle equations use the selected reference program or custom instrument calibration. Apply them only to resolved, neutral, nonpolar constituents within a compatible, calibrated retention domain. Keep retention units consistent with the alkane and calibration tables. The paper example uses minutes in the first dimension and seconds in the second.
+
+For uploads, the optional column `peak_status` accepts `resolved`, `unresolved`, `coeluting`, `polar`, `ionized` and `unknown`. Unresolved, coeluting, polar or ionized peaks, unrecognized labels, coincident times and first-dimension times outside the alkane ladder suppress cuticle estimates. Check `cuticle_status`. Missing or unknown status requires independent confirmation of peak resolution and chemical domain. The software cannot detect chemical polarity or chromatographic resolution from retention times alone.
+
+The cuticle equations were fitted to 79 mixed targets each. The water equation used 19 literature values and 60 Abraham estimates. The air equation used 16 and 63, respectively. Their fit statistics describe reproduction of these targets. Neither model estimates rates of uptake, release or reaction. Stationary-phase candidates from the computational screening remain outside the measured-retention workflow.
 
 ## Run the workbench locally
 
@@ -74,7 +88,7 @@ After completing an analysis, open **Property explorer** to examine:
 
 ## Validation and scientific limitations
 
-Automated release checks cover the published Programs A–C, 50 named analytes per program, 48 core property outputs, the three air–tissue research extensions, equation-level calculations, custom-calibration parity, user-interface rendering, references, licensing, and package structure.
+Run `python -m unittest discover -s tests -v` from the package root with the dependencies installed. The tests cover the original and study calibrations, the direct equations, analyte and contour values, exports, applicability flags, the registry and a Streamlit walkthrough. The walkthrough uses Streamlit 1.61.1. The source for the coefficients and original calibration is recorded in `property_registry.json`. To refresh the cuticle rows of that registry and its Excel companion, run `python tools/refresh_cuticle_registry.py` from this package.
 
 The direct models are intended primarily for neutral, nonpolar chemicals within the retention and calibration domains documented by their sources. Several endpoints use model-derived or mixed experimental/model-derived target values, as identified in the workbench. The air–tissue extensions are research-screening relationships pending independent experimental validation.
 
@@ -90,6 +104,7 @@ All estimates are intended for scientific research and screening. They are not r
 6. Khawar, M. I.; Arshad, M.; Achterberg, E. P.; Nabi, D. Streamlining Linear Free Energy Relationships of Proteins through Dimensionality Analysis and Linear Modeling. *J. Chem. Inf. Model.* **2024**, *64* (24), 9327–9340. https://doi.org/10.1021/acs.jcim.4c01289
 7. Nabi, D. *Estimating Environmental Partitioning, Transport, and Uptake Properties for Nonpolar Chemicals Using GC×GC*. Ph.D. Thesis, École Polytechnique Fédérale de Lausanne, Lausanne, Switzerland, 2014; Thesis No. 6013. https://doi.org/10.5075/epfl-thesis-6013
 8. Khawar, M. I. *Development of New Linear Free Energy Relationships for Estimation of Environmental Properties of Organic Chemicals*. Ph.D. Thesis, National University of Sciences & Technology, Islamabad, Pakistan, 2026.
+9. Aakash, A., Sharafat, Y. and Nabi, D. *From molecules to mixtures: estimating plant cuticle–water and cuticle–air partitioning*. Manuscript in preparation.
 
 The **Methods & references** page in the workbench identifies the specific source associated with every model.
 
@@ -98,12 +113,12 @@ The **Methods & references** page in the workbench identifies the specific sourc
 - `app.py`: Streamlit entry point;
 - `workbench/`: interface, calculations, plots, specialist models, data, and styles;
 - `src/solmap_reference/`: scientific property-estimation package and frozen reference calibration data;
-- `property_registry.json`: registry of the 51 direct property models; and
+- `property_registry.json`: registry of the 53 direct property models; and
 - `CITATION.cff`, `NOTICE.md`, and `LICENSE`: citation, scientific-source boundary, and software-licence information.
 
 ## Citation and licence
 
-To cite the continuing software project, use the [all-versions DOI](https://doi.org/10.5281/zenodo.21740507). To identify the exact archived release used in a study, cite Version 1.2.0:
+The [all-versions DOI](https://doi.org/10.5281/zenodo.21740507) identifies the continuing project. For reproducibility, cite the specific version used. The following citation belongs to the earlier release, which predates the cuticle models.
 
 > Nabi, D. (2026). *GC×GC Chemical Insight Workbench* (Version 1.2.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.21740508
 

@@ -35,6 +35,7 @@ ANALYTE_ALIASES = {
         "second_dimension_retention_time",
     ),
     "intensity": ("intensity", "abundance", "signal", "area", "peak_area"),
+    "peak_status": ("peak_status", "peak status"),
 }
 ALKANE_ALIASES = {
     "carbon_number": (
@@ -204,10 +205,12 @@ def prepare_analytes(data: pd.DataFrame) -> ValidationReport:
     if len(normalized) == 0:
         errors.append("The analyte table contains no rows.")
     keep = ["name", "t1", "t2"]
+    if "peak_status" in normalized.columns:
+        keep.append("peak_status")
     if "intensity" in normalized.columns:
         keep.append("intensity")
     return ValidationReport(
-        data=normalized.loc[:, keep],
+        data=normalized.loc[:, [column for column in keep if column in normalized]],
         errors=tuple(errors),
         warnings=tuple(warnings),
     )
