@@ -108,9 +108,12 @@ def main():
     models = [r for r in registry["properties"] if r["key"] not in CUTICLE_KEYS]
     additions = list(registry_rows(len(models) + 1))
     registry["properties"] = models + additions
-    registry["release"] = "1.3.0"
+    registry["release"] = "1.3.1"
     registry["generated_from"]["cuticle_example_calibration"] = asdict(STUDY_CALIBRATION)
-    registry["sources"] = [s for s in registry["sources"] if s["publication"] != SOURCE.label]
+    registry["sources"] = [
+        s for s in registry["sources"]
+        if not s["publication"].startswith(f"[{SOURCE.number}] ")
+    ]
     registry["sources"].append({
         "publication": SOURCE.label, "citation": SOURCE.full_citation, "source_url": SOURCE.url,
         "endpoint_reference_basis": additions[0]["endpoint_reference_basis"],

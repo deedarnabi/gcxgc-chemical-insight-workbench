@@ -145,7 +145,7 @@ DIRECT_DEFINITIONS = (
     *CUTICLE_DEFINITIONS,
 )
 PROPERTY_COUNT = len(DIRECT_DEFINITIONS)
-WORKBENCH_VERSION = "1.3.0"
+WORKBENCH_VERSION = "1.3.1"
 
 
 from workbench.property_catalog import (  # noqa: E402
@@ -519,7 +519,7 @@ def _filtered_long_results(long_results: pd.DataFrame) -> pd.DataFrame:
             key="publication_filter",
         )
     publication_map = {
-        "Plant cuticle (2)": "[9] Aakash et al., manuscript",
+        "Plant cuticle (2)": "[9] Plant cuticle study",
         "Nabi 2014 (11)": "Nabi 2014",
         "Nabi 2017 (26)": "Nabi 2017",
         "Naseem 2021 skin (1)": "Naseem 2021",

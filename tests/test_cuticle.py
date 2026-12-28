@@ -46,9 +46,9 @@ def example(program="A", study=False, custom=False):
 class TestCuticle(unittest.TestCase):
     def test_equations_and_invalid_coordinates(self):
         ans = predict_cuticle_from_coordinates([[0, 0], [1, 0], [0, 1]])
-        np.testing.assert_allclose(ans[0], [.266494283624989, .389429692411003], atol=1e-14)
-        np.testing.assert_allclose(ans[1] - ans[0], [1.23941597166442, 1.76270697442556])
-        np.testing.assert_allclose(ans[2] - ans[0], [-.974203693515348, 2.59023725618975])
+        np.testing.assert_allclose(ans[0], [.266494283624989, .403995148996437], rtol=0, atol=1e-14)
+        np.testing.assert_allclose(ans[1] - ans[0], [1.23941597166442, 1.7591992809896])
+        np.testing.assert_allclose(ans[2] - ans[0], [-.974203693515348, 2.6050518339055])
         for bad in ([1], [1, 2, 3], [np.nan, 2], [1, np.inf], []):
             with self.assertRaises(ValueError):
                 predict_cuticle_from_coordinates(bad)
@@ -67,7 +67,7 @@ class TestCuticle(unittest.TestCase):
         self.assertEqual(wide[list(CUTICLE_KEYS)].isna().sum().sum(), 0)
         np.testing.assert_allclose(
             wide.loc[wide.name == "naphthalene", list(CUTICLE_KEYS)].iloc[0].to_numpy(float),
-            [3.39909831366679, 4.94323168], rtol=0, atol=1e-8,
+            [3.39909831366679, 4.949230487831943], rtol=0, atol=1e-8,
         )
         self.assertFalse(np.allclose(wide.u1, wide.cuticle_u1))
         meta = json.loads(json.dumps(cuticle_metadata(analysis), allow_nan=False))
@@ -130,6 +130,12 @@ class TestCuticle(unittest.TestCase):
             row = registry["properties"][51 + j]
             self.assertEqual(row["key"], d.key)
             self.assertEqual(row["equation"], d.equation)
+            self.assertEqual(row["r_squared"], d.r_squared)
+            self.assertEqual(row["rmse"], d.rmse)
+            for col, value in enumerate(d.coefficients, 4):
+                self.assertAlmostEqual(wb["Contour Audit"].cell(56 + j, col).value, value, places=14)
+            self.assertAlmostEqual(wb["Property Registry"].cell(56 + j, 11).value, d.r_squared)
+            self.assertAlmostEqual(wb["Property Registry"].cell(56 + j, 12).value, d.rmse)
             self.assertEqual(wb["Property Registry"].cell(56 + j, 3).value, d.key)
             self.assertEqual(wb["Contour Audit"].cell(56 + j, 4).value, d.coefficients[0])
         self.assertEqual(wb["Source Map"]["A13"].value, REFERENCES[-1].label)

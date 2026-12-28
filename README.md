@@ -1,11 +1,11 @@
 # GC×GC Chemical Insight Workbench
 
-**Version 1.3.0**
+**Version 1.3.1**
 Created and maintained by **Deedar Nabi**.
 
 [Open the GC×GC Chemical Insight Workbench](https://gcxgc-chemical-insight-workbench.streamlit.app/)
 
-Version 1.3.0 adds two plant cuticle models to the 51 properties in [archived version 1.2.0](https://doi.org/10.5281/zenodo.21740508). The new models are research previews from a manuscript in preparation.
+Version 1.3.1 updates the cuticle–air equation using the study calibration. The 79 targets combine 16 literature values and 63 estimates from a recalibrated Abraham model. The cuticle–water equation, instrument calibration, and the 51 other properties are unchanged. The two cuticle models remain research previews. The [1.3.0 release](https://doi.org/10.5281/zenodo.25463056) preserves the earlier calibration.
 
 The GC×GC Chemical Insight Workbench is an open-source research application for estimating and exploring physicochemical, environmental, biological, and screening-level effect properties of neutral, mainly nonpolar chemicals from comprehensive two-dimensional gas-chromatography retention information.
 
@@ -18,13 +18,13 @@ The GC×GC Chemical Insight Workbench is an open-source research application for
 - GC×GC peak maps and optional detector-intensity chromatograms;
 - property contours, analyte tables, scientific comparisons, and downloadable results;
 - biological-system visualizations and a separate fish-kinetics scenario; and
-- nine scientific sources, including the unpublished cuticle manuscript.
+- nine scientific sources, including the unpublished cuticle study.
 
 ## Plant cuticle example
 
 1. In **New analysis**, choose **Cuticle study · Program A** and **Calculate 53 properties**. This option uses the 50 named nonpolar analytes already included with the software.
 2. Open **Property explorer**. Under **Guided properties → Biological**, choose **log Kcw** (cuticle/water) or **log Kca** (cuticle/air). Hover over a peak for its model estimate. A contour describes retention space, so it cannot establish peak purity or chemical identity.
-3. Use **Biological systems → Plant cuticle** to compare and download both endpoints. **Tables & quality → Downloads** provides the full tables and calibration metadata. For naphthalene, the study example gives 3.3991 for log Kcw and 4.9432 for log Kca. The example verifies calculations. It includes calibration compounds.
+3. Use **Biological systems → Plant cuticle** to compare and download both endpoints. **Tables & quality → Downloads** provides the full tables and calibration metadata. For naphthalene, the study example gives 3.3991 for log Kcw and 4.9492 for log Kca. The example verifies calculations. It includes calibration compounds.
 
 Only the two cuticle properties use the study fit in this example. All 51 previous properties use their standard Program A coordinates. Exports label the cuticle coordinates `cuticle_u1` and `cuticle_u2`, the calibration `cuticle_calibration`, and the two predictions `log_Kcw_GCxGC` and `log_Kca_GCxGC`. The two property equations are fitted separately. All logarithms are base 10.
 
@@ -94,6 +94,12 @@ The direct models are intended primarily for neutral, nonpolar chemicals within 
 
 All estimates are intended for scientific research and screening. They are not regulatory, clinical, or experimental determinations.
 
+To compare the 100 Program A predictions and both retention coordinates with the study calculations, run the following optional check using the extracted study archive.
+
+```sh
+python tests/verify_cuticle_archive.py /path/to/Cuticle_partitioning_data_and_code
+```
+
 ## Primary scientific sources
 
 1. Nabi, D.; Gros, J.; Dimitriou-Christidis, P.; Arey, J. S. Mapping Environmental Partitioning Properties of Nonpolar Complex Mixtures by Use of GC×GC. *Environ. Sci. Technol.* **2014**, *48* (12), 6814–6826. https://doi.org/10.1021/es501674p
@@ -104,7 +110,7 @@ All estimates are intended for scientific research and screening. They are not r
 6. Khawar, M. I.; Arshad, M.; Achterberg, E. P.; Nabi, D. Streamlining Linear Free Energy Relationships of Proteins through Dimensionality Analysis and Linear Modeling. *J. Chem. Inf. Model.* **2024**, *64* (24), 9327–9340. https://doi.org/10.1021/acs.jcim.4c01289
 7. Nabi, D. *Estimating Environmental Partitioning, Transport, and Uptake Properties for Nonpolar Chemicals Using GC×GC*. Ph.D. Thesis, École Polytechnique Fédérale de Lausanne, Lausanne, Switzerland, 2014; Thesis No. 6013. https://doi.org/10.5075/epfl-thesis-6013
 8. Khawar, M. I. *Development of New Linear Free Energy Relationships for Estimation of Environmental Properties of Organic Chemicals*. Ph.D. Thesis, National University of Sciences & Technology, Islamabad, Pakistan, 2026.
-9. Aakash, A., Sharafat, Y. and Nabi, D. *From molecules to mixtures: estimating plant cuticle–water and cuticle–air partitioning*. Manuscript in preparation.
+9. Plant cuticle partitioning, study calibration. Unpublished research preview.
 
 The **Methods & references** page in the workbench identifies the specific source associated with every model.
 

@@ -164,13 +164,9 @@ REFERENCES = (
     Reference(
         9,
         "cuticle_study",
-        "Aakash et al., manuscript",
-        (
-            "Aakash, A., Sharafat, Y. and Nabi, D. From molecules to mixtures: "
-            "estimating plant cuticle–water and cuticle–air partitioning. "
-            "Manuscript in preparation."
-        ),
-        "Unpublished manuscript",
+        "Plant cuticle study",
+        "Plant cuticle partitioning, study calibration. Unpublished research preview.",
+        "Unpublished study",
         "Direct GC×GC models for log Kcw and log Kca and study-specific Program A calibration.",
         status_note="Unpublished study. The coefficients were checked against the study's calculation files.",
     ),
